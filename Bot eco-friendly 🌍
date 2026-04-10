@@ -1,0 +1,86 @@
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True 
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+# dato
+datos_eco = {
+    "chicle": "5 años.",
+    "lata": "Entre 10 y 100 años.",
+    "plastico": "De 400 a 1,000 años.",
+    "pilas": "500 a 1,000 años.",
+    "papel": "2 a 5 meses.",
+    "vidrio": "Más de 4,000 años.",
+    "organico": "De 1 a 6 meses (dependiendo del residuo)."
+}
+
+ideas_diy = {
+    "lata": "🎨 **Portalápices:** Lávala bien y decórala con pintura.",
+    "plastico": "🌱 **Maceta:** Corta una botella por la mitad para tus plantas.",
+    "papel": "🖼️ **Papel maché:** Haz figuras con papel viejo y pegamento.",
+    "vidrio": "🕯️ **Portavelas:** Usa un frasco limpio con una vela dentro."
+}
+
+clasificacion = {
+    "lata": "🟡 **Contenedor Amarillo:** Latas de conserva y refrescos.",
+    "botella": "🟡 **Contenedor Amarillo:** Plásticos y bricks.",
+    "periodico": "🔵 **Contenedor Azul:** Papel y cartón.",
+    "carton": "🔵 **Contenedor Azul.**",
+    "manzana": "🟤 **Contenedor Orgánico:** Restos de comida.",
+    "comida": "🟤 **Contenedor Orgánico.**",
+    "frasco": "🟢 **Contenedor Verde:** Envases de vidrio.",
+    "pilas": "🔴 **Punto Limpio:** Llévalas a un contenedor especial.",
+    "aceite": "🔴 **Punto Limpio.**"
+}
+
+@bot.event
+async def on_ready():
+    print(f'✅ Bot conectado con éxito como: {bot.user}')
+
+# bienvenida
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return 
+    saludos = ["hola", "buenas", "holi", "hey", "hi"]
+    if any(saludo in message.content.lower() for saludo in saludos):
+        bienvenida = (
+            f"👋 ¡Buenas, {message.author.name}! Soy tu asistente eco-friendly. 🌍\n\n"
+            "Te ayudo a cuidar el planeta con estos comandos:\n"
+            "🔹 `$tiempo [objeto]` - Mira cuánto tarda en desaparecer algo.\n"
+            "🔹 `$clasificar [objeto]` - Aprende en qué bote va cada basura.\n"
+            "🔹 `$manualidad [objeto]` - Ideas cool para reutilizar cosas.\n\n"
+            "¡Pruébame escribiendo algo como `$tiempo lata`!"
+        )
+        await message.channel.send(bienvenida)
+    await bot.process_commands(message)
+
+# comando
+@bot.command()
+async def tiempo(ctx, *, objeto: str):
+    objeto = objeto.lower().strip()
+    if objeto in datos_eco:
+        await ctx.send(f"⏳ **TIEMPO DE {objeto.upper()}:** {datos_eco[objeto]}")
+    else:
+        await ctx.send(f"❌ No tengo el tiempo de '{objeto}'.")
+
+@bot.command()
+async def manualidad(ctx, *, objeto: str):
+    objeto = objeto.lower().strip()
+    if objeto in ideas_diy:
+        await ctx.send(f"✨ **IDEA DIY:** {ideas_diy[objeto]}")
+    else:
+        await ctx.send(f"❌ No tengo ideas para '{objeto}'.")
+
+@bot.command()
+async def clasificar(ctx, *, objeto: str):
+    objeto = objeto.lower().strip()
+    if objeto in clasificacion:
+        await ctx.send(f"♻️ **CLASIFICACIÓN PARA {objeto.upper()}:**\n{clasificacion[objeto]}")
+    else:
+        await ctx.send(f"🤔 No estoy seguro de dónde va '{objeto}'. Prueba con: `lata`, `botella` o `pilas`.")
+
+bot.run("TOKEN ACA PLIS")
