@@ -6,7 +6,6 @@ intents.message_content = True
 
 bot = commands.Bot(command_prefix='$', intents=intents)
 
-# dato
 datos_eco = {
     "chicle": "5 años.",
     "lata": "Entre 10 y 100 años.",
@@ -45,7 +44,7 @@ async def on_ready():
 async def on_message(message):
     if message.author == bot.user:
         return 
-    saludos = ["hola", "buenas", "holi", "hey", "hi"]
+    saludos = ["hola", "buenas", "holi", "hey", "hi", "holis"]
     if any(saludo in message.content.lower() for saludo in saludos):
         bienvenida = (
             f"👋 ¡Buenas, {message.author.name}! Soy tu asistente eco-friendly. 🌍\n\n"
@@ -65,7 +64,7 @@ async def tiempo(ctx, *, objeto: str):
     if objeto in datos_eco:
         await ctx.send(f"⏳ **TIEMPO DE {objeto.upper()}:** {datos_eco[objeto]}")
     else:
-        await ctx.send(f"❌ No tengo el tiempo de '{objeto}'.")
+        await ctx.send(f"❌ No tengo el tiempo de '{objeto}'. Intenta con algo mas!")
 
 @bot.command()
 async def manualidad(ctx, *, objeto: str):
@@ -73,7 +72,7 @@ async def manualidad(ctx, *, objeto: str):
     if objeto in ideas_diy:
         await ctx.send(f"✨ **IDEA DIY:** {ideas_diy[objeto]}")
     else:
-        await ctx.send(f"❌ No tengo ideas para '{objeto}'.")
+        await ctx.send(f"❌ No tengo ideas para '{objeto}'. Intenta con algo mas!")
 
 @bot.command()
 async def clasificar(ctx, *, objeto: str):
@@ -81,6 +80,6 @@ async def clasificar(ctx, *, objeto: str):
     if objeto in clasificacion:
         await ctx.send(f"♻️ **CLASIFICACIÓN PARA {objeto.upper()}:**\n{clasificacion[objeto]}")
     else:
-        await ctx.send(f"🤔 No estoy seguro de dónde va '{objeto}'. Prueba con: `lata`, `botella` o `pilas`.")
+        await ctx.send(f"🤔 No estoy seguro de dónde va '{objeto}'. Intenta con algo mas!")
 
 bot.run("TOKEN ACA PLIS")
